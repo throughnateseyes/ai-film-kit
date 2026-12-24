@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cut</title>
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="mark"></span>Cut</div>
+  <input id="projName" class="proj-name" spellcheck="false" aria-label="Project name">
+  <span id="saveState" class="save-state">Saved</span>
+  <div class="spacer"></div>
+  <button id="undoBtn" class="icon-btn" title="Undo (Ctrl/Cmd+Z)" aria-label="Undo"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
+  <button id="redoBtn" class="icon-btn" title="Redo (Shift+Ctrl/Cmd+Z)" aria-label="Redo"><svg viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button>
+  <button id="exportBtn" class="btn primary">Export</button>
+</header>
+
+<main class="workspace">
+  <aside class="panel bin">
+    <div class="panel-head">
+      <span class="panel-title">Media</span>
+      <div class="spacer"></div>
+      <button id="refreshBtn" class="icon-btn small" title="Rescan folder" aria-label="Rescan folder"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg></button>
+      <label class="btn small">Import<input id="fileInput" type="file" multiple accept="video/*,audio/*" hidden></label>
+    </div>
+    <input id="binSearch" class="search" placeholder="Search clips and audio" spellcheck="false">
+    <div class="bin-tabs" role="tablist">
+      <button class="tab active" data-kind="all">All</button>
+      <button class="tab" data-kind="video">Video</button>
+      <button class="tab" data-kind="audio">Audio</button>
+    </div>
+    <div id="binList" class="bin-list"></div>
+    <div class="bin-foot" id="binFoot"></div>
+  </aside>
+
+  <section class="panel preview">
+    <div class="stage-wrap">
+      <div id="stage" class="stage">
+        <video id="vA" playsinline preload="auto"></video>
+        <video id="vB" playsinline preload="auto"></video>
+        <div id="capOverlay" class="cap-overlay"></div>
+        <div id="emptyStage" class="empty-stage">Drag clips from Media onto the timeline</div>
+      </div>
+    </div>
+    <div class="transport">
+      <span id="tNow" class="tc">00:00.00</span>
+      <div class="spacer"></div>
+      <button id="prevBtn" class="icon-btn" title="Previous cut (Up)" aria-label="Previous cut"><svg viewBox="0 0 24 24"><path d="M6 5v14"/><path d="m18 5-9 7 9 7z"/></svg></button>
+      <button id="playBtn" class="icon-btn play" title="Play / pause (Space)" aria-label="Play"><svg id="playIcon" viewBox="0 0 24 24"><path d="m7 4 13 8-13 8z"/></svg></button>
+      <button id="nextBtn" class="icon-btn" title="Next cut (Down)" aria-label="Next cut"><svg viewBox="0 0 24 24"><path d="M18 5v14"/><path d="m6 5 9 7-9 7z"/></svg></button>
+      <div class="spacer"></div>
+      <span id="tTotal" class="tc muted">00:00.00</span>
+    </div>
+  </section>
+
+  <aside class="panel inspector">
+    <div class="panel-head"><span id="inspTitle" class="panel-title">Project</span></div>
+    <div id="inspBody" class="insp-body"></div>
+  </aside>
+</main>
+
+<section class="timeline">
+  <div class="tl-toolbar">
+    <button id="splitBtn" class="tool" title="Split at playhead (S)"><svg viewBox="0 0 24 24"><path d="M12 3v18"/><path d="m8 7-4 5 4 5"/><path d="m16 7 4 5-4 5"/></svg>Split</button>
+    <button id="deleteBtn" class="tool" title="Delete (Del)"><svg viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/></svg>Delete</button>
+    <span class="sep"></span>
+    <button id="capBtn" class="tool" title="Add caption at playhead (T)"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 11h4M7 15h7M14 11h3"/></svg>Caption</button>
+    <button id="noteBtn" class="tool" title="Add review note at playhead (N)"><svg viewBox="0 0 24 24"><path d="M5 3v18"/><path d="M5 4h11l-2 4 2 4H5"/></svg>Note</button>
+    <button id="frameBtn" class="tool" title="Save the frame under the playhead as PNG (F)"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/></svg>Grab frame</button>
+    <span class="sep"></span>
+    <button id="snapBtn" class="tool toggle on" title="Snap to beats, cuts and playhead"><svg viewBox="0 0 24 24"><path d="M6 3v8a6 6 0 0 0 12 0V3"/><path d="M6 7h4M14 7h4"/></svg>Snap</button>
+    <div class="spacer"></div>
+    <span id="beatInfo" class="beat-info"></span>
+    <svg class="zoom-ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5M8 11h6"/></svg>
+    <input id="zoom" type="range" min="10" max="400" value="80" aria-label="Zoom">
+    <svg class="zoom-ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5M8 11h6M11 8v6"/></svg>
+  </div>
+  <div class="tl-body">
+    <div class="tl-heads">
+      <div class="head ruler-head"></div>
+      <div class="head cap-head">Captions</div>
+      <div class="head vid-head">Video</div>
+      <div class="head mus-head">Music</div>
+    </div>
+    <div id="tlScroll" class="tl-scroll">
+      <div id="tlInner" class="tl-inner">
+        <div id="ruler" class="ruler"></div>
+        <div id="capTrack" class="track cap-track" data-track="captions"></div>
+        <div id="vidTrack" class="track vid-track" data-track="video"></div>
+        <div id="musTrack" class="track mus-track" data-track="music"></div>
+        <div id="dropMarker" class="drop-marker"></div>
+        <div id="playhead" class="playhead"><div class="ph-knob"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="exportDlg" class="dialog" hidden>
+  <div class="dialog-card">
+    <h2>Export</h2>
+    <label class="field"><span>File name</span><input id="exName" spellcheck="false"></label>
+    <div class="row2">
+      <label class="field"><span>Resolution</span>
+        <select id="exRes"><option value="720">720p</option><option value="1080">1080p</option><option value="1440">1440p</option><option value="2160">4K</option></select></label>
+      <label class="field"><span>Frame rate</span>
+        <select id="exFps"><option>24</option><option>25</option><option>30</option><option>60</option></select></label>
+    </div>
+    <p class="hint">Saves an MP4 and a cut list to the <b>exports</b> folder. Music, clip sound and captions are mixed in.</p>
+    <div id="exProgress" class="progress" hidden><div class="bar"><i id="exBar"></i></div><span id="exMsg"></span></div>
+    <div id="exDone" class="ex-done" hidden></div>
+    <div class="dialog-actions">
+      <button id="exCancel" class="btn">Close</button>
+      <button id="exGo" class="btn primary">Export video</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+<script src="/app.js"></script>
+</body>
+</html>

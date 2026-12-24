@@ -1,0 +1,14 @@
+{
+  "name": "film-kit",
+  "description": "An AI short-film workflow for Claude Code: continuity pass, scene-sound rules, spend gates, a film log, storyboard sketches and Cut, a local video editor.",
+  "owner": {
+    "name": "throughnateseyes"
+  },
+  "plugins": [
+    {
+      "name": "film-kit",
+      "source": "./",
+      "description": "AI short-film workflow: continuity pass, sound rules, spend gates, a film log, storyboard sketches and the Cut editor."
+    }
+  ]
+}

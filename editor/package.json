@@ -1,0 +1,10 @@
+{
+  "name": "cut-editor",
+  "version": "0.1.0",
+  "description": "Minimal local video editor for AI-generated clips. No dependencies; needs ffmpeg.",
+  "private": true,
+  "license": "MIT",
+  "bin": { "cut": "server.js" },
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}

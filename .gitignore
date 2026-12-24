@@ -1,0 +1,6 @@
+node_modules/
+.cut/
+exports/
+.DS_Store
+Thumbs.db
+**/example/**/board/

@@ -1,0 +1,37 @@
+{
+ "title": "Walk Home",
+ "logline": "Two friends walk home the same way every day, and one of them finally says something.",
+ "format": "16:9 + 9:16, ~11 s",
+ "keyExtra": "Watercolor wash = a character in full color. Faint pencil = background sketch.",
+ "footer": "Rough composition sketches drawn in code. The final film should not look like these.",
+ "safe916": true,
+ "shots": [
+  { "id": "1A", "beat": "1. The walk", "shot": "WS", "lens": "24mm", "camera": "Locked", "dur": "3.8s",
+    "action": "They walk along the path, a step apart.", "sound": "River, distant traffic, footsteps",
+    "elements": [
+     { "type": "ground", "y": 80 },
+     { "type": "tree", "x": 16, "y": 80, "h": 45, "ghost": true },
+     { "type": "lamp", "x": 82, "y": 80, "h": 55, "ghost": true },
+     { "type": "figure", "x": 43, "y": 90, "h": 50, "pose": "walk", "facing": 1, "hair": "short", "color": "#4a7fc1", "label": "A" },
+     { "type": "figure", "x": 59, "y": 90, "h": 47, "pose": "walk", "facing": 1, "hair": "long", "color": "#d9643a", "label": "B" }
+    ] },
+  { "id": "1B", "beat": "1. The walk", "shot": "CU", "lens": "85mm", "camera": "Slow push in", "dur": "4s",
+    "action": "She laughs at something he said.", "sound": "\"Same time tomorrow?\"",
+    "elements": [ { "type": "bust", "x": 50, "y": 48, "h": 52, "facing": -1, "expr": "smile", "hair": "long", "color": "#d9643a" } ] },
+  { "id": "2A", "beat": "2. The street", "shot": "WS", "lens": "35mm", "camera": "Locked", "dur": "3s",
+    "action": "She waits by the shop window.", "sound": "Crosswalk beeps, wind",
+    "elements": [
+     { "type": "ground", "y": 82 },
+     { "type": "building", "x": 62, "y": 82, "w": 46, "h": 68, "ghost": true },
+     { "type": "figure", "x": 48, "y": 90, "h": 48, "pose": "stand", "facing": -1, "hair": "long", "color": "#d9643a" }
+    ] },
+  { "id": "MAP", "beat": "Map", "shot": "TOP", "camera": "Top-down map of the street", "dur": "0s",
+    "action": "Where everyone stands, and where the camera is.", "sound": "None",
+    "elements": [
+     { "type": "rect", "x": 10, "y": 12, "w": 80, "h": 20, "color": "#d8d8d8" },
+     { "type": "dots", "points": [[45, 45]], "r": 2, "fill": "#d9643a" },
+     { "type": "label", "x": 45, "y": 45, "text": "B", "dir": 1 },
+     { "type": "arrow", "from": [45, 88], "to": [45, 56], "label": "camera" }
+    ] }
+ ]
+}
