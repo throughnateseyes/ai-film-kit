@@ -1,8 +1,17 @@
 {
-  "name": "film-kit",
-  "version": "0.2.0",
-  "description": "A Claude Code kit for making AI short films clip by clip: story and look gates, a continuity pass, sound rules, spend discipline, a full record of every step, and Cut, a minimal local video editor that Claude can drive.",
-  "author": { "name": "throughnateseyes" },
+  "name": "ai-film-kit",
+  "version": "1.0.0",
+  "description": "Make AI films from idea to final cut with any video provider: free storyboards first, stills before video, continuity and scale checks, spend control, a full record of every decision, and Cut, a small local editor.",
+  "author": {
+    "name": "throughnateseyes"
+  },
   "license": "MIT",
-  "keywords": ["video", "ai-film", "runway", "kling", "continuity", "editor", "storyboard"]
+  "keywords": [
+    "video",
+    "ai-film",
+    "storyboard",
+    "continuity",
+    "editor",
+    "agent-skill"
+  ]
 }

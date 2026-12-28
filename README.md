@@ -1,65 +1,81 @@
 # AI film kit
 
-**A Claude Code kit for making AI short films clip by clip, without burning credits on shots that never make the cut.**
+**Make AI films with a plan. See the whole film as sketches, agree on every shot, then pay to generate it.**
 
-It packages the workflow behind six short films made with Claude as producer: how to lock the story, the look and the geometry for free before paying for video, how to keep characters and places consistent across shots, how to get clean scene audio, and a small local video editor, **Cut**, that Claude and you edit together.
+One skill for your AI agent, covering a film from first idea to final cut. It works with any image and video provider your agent can reach (fal, Runway, Sunra, Melius or another), and with any agent that can read a folder of instructions, not only Claude. It came out of making real short films, and most of its rules are there because breaking them cost money.
 
-![Cut, the local editor](docs/img/cut-editor.png)
+![A storyboard drawn by the kit](docs/img/sketch-board.png)
 
-## What's inside
-
-| | |
-|---|---|
-| **Cut** (`editor/`) | A minimal video editor that runs on your computer at `localhost`. Media bin, a rippling video track, a music track for your song with beat detection and snapping, trim, split, reorder, clip speed, clip and music volume with fades, burned-in captions, review notes, frame grab, and MP4 export with a cut list. The timeline is one JSON file, so Claude can lay out a rough cut and you take it from there. No dependencies beyond Node and ffmpeg. |
-| **Skills** (`skills/`) | `film-pipeline` (the stages and gates, fix ladder, spend ledger), `continuity-director` (bible, style anchor, spec and review gate), `proportion-reviewer` (scale checks with a ruler-and-horizon method), `scene-sound` (ambience, foley, scripted speech, no music, audio checks), `film-log` (every idea, prompt, setting, reject and edit, written down as it happens), `cut-editor` (driving Cut), `storyboard-sketch` (free sketch panels and maps), `artifact-style` (pages that look like production documents, not AI slop). |
-| **Commands** (`commands/`) | `/new-film` brief to costed plan with no spend, `/cut` opens the editor, `/fix-notes` reads your review notes and applies the cheapest fixes. |
-| **Storyboard sketch tool** (`tools/storyboard-sketch/`) | Hand-drawn style storyboard panels from a JSON shot list. Free, offline. |
-| **Film log** (`tools/film-log/`) | Checks the record for gaps, and turns it into a "How it was made" page with every prompt ready to copy. Task IDs and costs stay out. |
-| **Style** (`style/`) | One stylesheet and a data-driven storyboard page template. |
-| **Docs** (`docs/`) | [Lessons from six films](docs/lessons.md) and the [style guide](docs/style-guide.md). |
-
-## The workflow
+## How it works
 
 ```mermaid
 flowchart LR
-  A[Brief] --> B[Sketch board] --> C[Timed animatic in Cut]
-  C -->|"this is the cut"| D[Look lock]
-  D --> E[Sheets + plates] --> F[Start frames]
-  F -->|story-logic check| G[Model shootout]
-  G --> H[Draft clips at 480p] --> I[Rough cut in Cut]
-  I -->|your notes| J[Fix ladder]
-  J --> K[Final quality only for the seconds in the cut]
+  A[Talk through the idea] --> B[Sketch board and maps] --> C[Timed animatic]
+  C -->|"this is the cut"| D[Look, characters, places]
+  D --> E[Start frames] -->|continuity and scale checks| F[Pilot]
+  F --> G[Draft clips] --> H[Rough cut]
+  H -->|your notes| I[Cheapest fix first]
+  I --> J[Final quality, only for the seconds in the cut]
 ```
 
-Everything left of "Draft clips" is free or costs a few stills. The rule of thumb behind the whole kit: **fix it in the cheapest place it can be fixed.** A trim is free, a still is cheap, a clip is expensive, and a full re-render is the last resort. The details, and the numbers that taught each rule, are in [docs/lessons.md](docs/lessons.md).
+- **See it first.** Rough panels, top-down maps and a timed video of the board, all drawn on your computer for free.
+- **Talk it through.** Your agent asks a few questions at a time, shows you something at each step, and says what a generation is for before making it.
+- **Keep it consistent.** One anchor for the look, one sheet per character, one plate per place, and a check of every frame for continuity, scale and story logic.
+- **Spend on purpose.** Every paid batch is listed with its cost and waits for your yes. Fixes start with the free ones.
+- **Keep the record.** One document holds the storyboard, every decision and why, what you spent, and the exact prompts.
+
+In the first six films, about a third of the money went to work that never reached the cut. The numbers behind each rule are in [docs/lessons.md](docs/lessons.md).
 
 ## Install
 
-### As a Claude Code plugin
+You need an agent that can use files and a terminal for the tools, and a connection to an image and video provider for the paid steps. Without a terminal the skill still works as a guided conversation.
 
-In Claude Code:
+| Where | How |
+|---|---|
+| Claude Code | `/plugin marketplace add throughnateseyes/ai-film-kit`, then `/plugin install ai-film-kit@ai-film-kit` |
+| Claude apps | zip the `skills/ai-film-kit` folder and upload it in the skills settings |
+| Cursor, Codex and other agents that load skills | copy `skills/ai-film-kit` into the agent's skills folder |
+| Any other agent with file access | clone this repo and say "read AGENTS.md, then help me make a film" |
+| A plain chat | paste `skills/ai-film-kit/SKILL.md` and start talking |
+
+The tools need [Node.js](https://nodejs.org) 18 or newer. Video needs ffmpeg (`winget install Gyan.FFmpeg`, `brew install ffmpeg` or `sudo apt install ffmpeg`). Sketch images need Chrome, Chromium or Edge.
+
+Then say what you want to make: *"I have an idea for a 30-second film about two friends walking home."* In Claude Code, `/new-film`, `/cut`, `/fix-notes` and `/update-model` are shortcuts.
+
+## What's inside
+
+Everything is in [`skills/ai-film-kit`](skills/ai-film-kit/SKILL.md).
+
+| Part | What it covers |
+|---|---|
+| [SKILL.md](skills/ai-film-kit/SKILL.md) | the whole workflow: stages, gates, review, fixes |
+| [storyboard](skills/ai-film-kit/references/storyboard.md) | drawing panels and maps, composition, animatics |
+| [continuity](skills/ai-film-kit/references/continuity.md) | keeping people, places and light the same from shot to shot |
+| [proportions](skills/ai-film-kit/references/proportions.md) | measuring real-world size in a still |
+| [prompting](skills/ai-film-kit/references/prompting.md) | writing takes, start and end frames, shots models handle badly |
+| [sound](skills/ai-film-kit/references/sound.md) | scene sound, speech, checks |
+| [cut editor](skills/ai-film-kit/references/cut-editor.md) | the bundled editor |
+| [finish](skills/ai-film-kit/references/finish.md) | upscaling, titles, delivery, release |
+| [film log](skills/ai-film-kit/references/film-log.md) | the record, the film document, spend, "How it was made" |
+| [pages](skills/ai-film-kit/references/pages.md) | one clean look for storyboard and review pages |
+| [providers](skills/ai-film-kit/references/providers.md) | what to look for in any provider |
+| [model guides](skills/ai-film-kit/references/model-guides/README.md) | which model for what, and one dated guide per model |
+
+## The free tools
+
+Run from `skills/ai-film-kit/scripts`.
 
 ```
-/plugin marketplace add throughnateseyes/ai-film-kit
-/plugin install film-kit@film-kit
+cd storyboard-sketch && npm install && cd ..
+node storyboard-sketch/sketch.cjs storyboard-sketch/example-spec.json out --thumbs
+node storyboard-sketch/animatic.cjs storyboard-sketch/example-spec.json out
+node film-log/log.cjs doc "film-log/example/Walk Home"
+node cut/server.js "path/to/your/film folder"
 ```
 
-Then start a film with `/new-film` or open the editor on a folder of clips with `/cut`.
+That draws the example board, plays it at real length, writes its film document, and opens Cut, the small editor, on your clips.
 
-### Skills only, in the Claude apps
-
-Zip any folder in `skills/` and upload it under Settings, Capabilities, Skills. Each skill stands on its own; `film-pipeline` points to the others.
-
-### Cut on its own
-
-Needs [Node.js](https://nodejs.org) 18 or newer and ffmpeg (`winget install Gyan.FFmpeg` on Windows, `brew install ffmpeg` on macOS, `sudo apt install ffmpeg` on Linux).
-
-```
-git clone https://github.com/throughnateseyes/ai-film-kit
-node ai-film-kit/editor/server.js "path/to/your/film folder"
-```
-
-Your browser opens at http://localhost:4321. Cut reads every video and audio file in the folder, saves the timeline to `cut.json` there, and writes exports to `exports/`.
+![Cut, the local editor](docs/img/cut-editor.png)
 
 ## Using Cut
 
@@ -80,24 +96,20 @@ Your browser opens at http://localhost:4321. Cut reads every video and audio fil
 - Drag a clip's edges to trim, its body to reorder. Music moves freely; drag its left edge to pick the song section.
 - Add a song and Cut detects its tempo; beat ticks appear on the ruler and trims snap to them. Fix the BPM or first beat in the project panel if needed.
 - Clips with no audio stream are flagged, because every clip should carry its own scene sound.
-- Export mixes clip sound, music, fades and captions, and writes a cut list beside the video for CapCut or for Claude.
+- Export mixes clip sound, music, fades and captions, and writes a cut list beside the video for CapCut or for your agent.
 
-The `cut.json` format is documented in [`skills/cut-editor/SKILL.md`](skills/cut-editor/SKILL.md).
-
-## Recording how a film was made
-
-Claude keeps `film-log.jsonl` in the film folder from the first idea on: what you said, each prompt exactly as sent, the model, length, quality and references, what was rejected and why, and what happened in the edit. Try it on the example:
-
-```
-node tools/film-log/log.cjs check "tools/film-log/example/Walk Home"
-node tools/film-log/log.cjs page  "tools/film-log/example/Walk Home" making.html
-```
-
-`check` lists anything missing. `page` writes one HTML file you can share. The format is in [`skills/film-log/SKILL.md`](skills/film-log/SKILL.md).
+The `cut.json` format is documented in [`skills/ai-film-kit/references/cut-editor.md`](skills/ai-film-kit/references/cut-editor.md).
 
 ## Limits
 
-Cut is deliberately small: one video track, hard cuts only, no colour grading or keyframed volume. When a project needs those, export the cut list and finish in a full editor. The model notes in the skills reflect what held in late 2026; video models change monthly, so the skills tell Claude to check current prices and limits rather than trust them.
+- The sketches are for staging and timing. Figures are simple mannequins.
+- Cut has one video track and hard cuts only, with no colour grading or keyframed volume. Finish in a full editor when you need those.
+- We have made films on fal and Runway. Other providers are covered by the general rules and have had less testing.
+- Model guides are dated December 2026. Models and prices change monthly, so the skill tells your agent to check live limits first.
+
+## Contributing
+
+Lessons from your own films are welcome, especially failures with numbers. See [AGENTS.md](AGENTS.md) for the ground rules.
 
 ## License
 

@@ -1,0 +1,258 @@
+{
+ "title": "The Letter: pro mode example",
+ "logline": "Two sisters, one unopened letter.",
+ "format": "16:9",
+ "style": "pro",
+ "footer": "Drawn in code from one room and three cameras. Composition only, not the look of the film.",
+ "sets": {
+  "room": {
+   "light": [
+    -0.4,
+    0.6,
+    -1
+   ],
+   "bg": 1,
+   "objects": [
+    {
+     "type": "floor",
+     "size": 14,
+     "step": 1,
+     "tone": 1,
+     "center": [
+      0,
+      2
+     ]
+    },
+    {
+     "type": "wall",
+     "pts": [
+      [
+       -5,
+       0,
+       6
+      ],
+      [
+       5,
+       0,
+       6
+      ],
+      [
+       5,
+       3,
+       6
+      ],
+      [
+       -5,
+       3,
+       6
+      ]
+     ],
+     "tone": 1
+    },
+    {
+     "type": "wall",
+     "pts": [
+      [
+       1.6,
+       0,
+       5.98
+      ],
+      [
+       2.6,
+       0,
+       5.98
+      ],
+      [
+       2.6,
+       2.1,
+       5.98
+      ],
+      [
+       1.6,
+       2.1,
+       5.98
+      ]
+     ],
+     "tone": 3
+    },
+    {
+     "type": "box",
+     "at": [
+      0,
+      3
+     ],
+     "w": 1.6,
+     "d": 0.9,
+     "y0": 0.68,
+     "y1": 0.76,
+     "tone": 3
+    },
+    {
+     "type": "box",
+     "at": [
+      -0.7,
+      3
+     ],
+     "w": 0.08,
+     "d": 0.8,
+     "y0": 0,
+     "y1": 0.68,
+     "tone": 4
+    },
+    {
+     "type": "box",
+     "at": [
+      0.7,
+      3
+     ],
+     "w": 0.08,
+     "d": 0.8,
+     "y0": 0,
+     "y1": 0.68,
+     "tone": 4
+    }
+   ]
+  }
+ },
+ "shots": [
+  {
+   "id": "1A",
+   "beat": "1. The letter",
+   "shot": "WS",
+   "lens": "28mm",
+   "camera": "Locked, standing height",
+   "dur": "4s",
+   "action": "They stand either side of the table. Neither touches the letter.",
+   "sound": "Fridge hum, rain on glass",
+   "cam": {
+    "set": "room",
+    "pos": [
+     0,
+     1.55,
+     -1.6
+    ],
+    "look": [
+     0,
+     1.0,
+     3
+    ],
+    "lens": 28
+   },
+   "world": [
+    {
+     "type": "person",
+     "at": [
+      -1.3,
+      3
+     ],
+     "yaw": 90,
+     "expr": "worried",
+     "skin": 1,
+     "cloth": 4,
+     "hair": "short"
+    },
+    {
+     "type": "person",
+     "at": [
+      1.3,
+      3
+     ],
+     "yaw": -90,
+     "expr": "neutral",
+     "skin": 2,
+     "cloth": 2,
+     "hair": "long"
+    }
+   ]
+  },
+  {
+   "id": "1B",
+   "beat": "1. The letter",
+   "shot": "MS",
+   "lens": "50mm",
+   "camera": "Slow push in",
+   "dur": "4s",
+   "action": "She decides to open it.",
+   "sound": "Rain gets louder",
+   "cam": {
+    "set": "room",
+    "pos": [
+     0.9,
+     1.5,
+     1.2
+    ],
+    "look": [
+     -1.3,
+     1.35,
+     3
+    ],
+    "lens": 50
+   },
+   "world": [
+    {
+     "type": "person",
+     "at": [
+      -1.3,
+      3
+     ],
+     "yaw": 110,
+     "expr": "hopeful",
+     "skin": 1,
+     "cloth": 4,
+     "hair": "short"
+    }
+   ],
+   "elements": [
+    {
+     "type": "cam",
+     "kind": "push",
+     "frame": [
+      24,
+      14,
+      52,
+      60
+     ],
+     "label": "slow push"
+    }
+   ]
+  },
+  {
+   "id": "1C",
+   "beat": "1. The letter",
+   "shot": "CU",
+   "lens": "50mm",
+   "camera": "Reverse, same side of the line",
+   "dur": "4s",
+   "action": "Her sister looks away first.",
+   "sound": "Paper tearing",
+   "cam": {
+    "set": "room",
+    "pos": [
+     -0.9,
+     1.5,
+     1.2
+    ],
+    "look": [
+     1.3,
+     1.35,
+     3
+    ],
+    "lens": 70
+   },
+   "world": [
+    {
+     "type": "person",
+     "at": [
+      1.3,
+      3
+     ],
+     "yaw": -110,
+     "expr": "sad",
+     "skin": 2,
+     "cloth": 2,
+     "hair": "long"
+    }
+   ]
+  }
+ ]
+}

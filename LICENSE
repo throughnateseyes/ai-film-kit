@@ -20,5 +20,5 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-Inter font files (editor/fonts, editor/public/fonts, style/fonts) are
+Inter font files (skills/ai-film-kit/scripts/cut/fonts and scripts/cut/public/fonts) are
 licensed under the SIL Open Font License 1.1; see the Inter license files.

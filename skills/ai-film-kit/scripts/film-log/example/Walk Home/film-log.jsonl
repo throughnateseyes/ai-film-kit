@@ -1,0 +1,13 @@
+{"n":1,"at":"2026-05-01T18:02:00-07:00","type":"idea","words":"Two friends walk home the same way every day and one of them never says the thing."}
+{"n":2,"at":"2026-05-01T18:20:00-07:00","type":"decision","what":"Soft painted look, no outlines","why":"Inked frames felt like a cartoon","by":"person"}
+{"n":3,"at":"2026-05-01T18:38:00-07:00","type":"go","what":"Start frame for 1A","cost":"4 credits","words":"yes, go"}
+{"n":4,"at":"2026-05-01T18:41:00-07:00","type":"gen","shot":"1A","name":"Along the river","role":"start frame","tool":"Example Studio","model":"Example Image 2","quality":"2K","aspect":"16:9","prompt":"Soft hand-painted animation still, no outlines, warm late light. Two friends walk along a river path, a step apart, seen from behind.","task":"example-task-0003","cost":"4 credits","file":"frames/1A.png"}
+{"n":5,"at":"2026-05-01T18:44:00-07:00","type":"verdict","of":4,"status":"approved","why":"The gap between them reads straight away","by":"person"}
+{"n":6,"at":"2026-05-01T19:08:00-07:00","type":"go","what":"1A at draft quality, 5 s, up to two tries","cost":"60 credits","words":"go for it"}
+{"n":7,"at":"2026-05-01T19:10:00-07:00","type":"gen","shot":"1A","name":"Along the river","role":"clip","tool":"Example Studio","model":"Example Video 1.5","length":"5 s","quality":"480p","aspect":"16:9","uses":[{"role":"start frame","of":4}],"prompt":"They walk away from the camera at an easy pace. The camera holds still.","task":"example-task-0005","cost":"20 credits","file":"clips/old/01_1A_v1.mp4"}
+{"n":8,"at":"2026-05-01T19:16:00-07:00","type":"verdict","of":7,"status":"rejected","why":"They walk backwards from 2 s","by":"assistant","next":"Say which way they face"}
+{"n":9,"at":"2026-05-02T09:05:00-07:00","type":"gen","shot":"1A","name":"Along the river","role":"clip","tool":"Example Studio","model":"Example Video 1.5","length":"5 s","quality":"720p","aspect":"16:9","uses":[{"role":"start frame","of":4}],"prompt":"Both friends face away from the camera and walk forward, away from us, for the whole shot. The camera holds still. No music.","task":"example-task-0007","cost":"40 credits","file":"clips/01_1A.mp4"}
+{"n":10,"at":"2026-05-02T09:12:00-07:00","type":"verdict","of":9,"status":"approved","why":"not given","by":"person"}
+{"n":11,"at":"2026-05-02T10:00:00-07:00","type":"edit","shot":"1A","what":"Trimmed to the first 3.8 seconds.","tool":"Cut"}
+{"n":12,"at":"2026-05-02T10:05:00-07:00","type":"sound","what":"River and footsteps","source":"The clip's own sound","licence":"Generated with the clip"}
+{"n":13,"at":"2026-05-02T10:30:00-07:00","type":"cut","file":"exports/walk-home-v1.mp4","length":"3.8 s","used":[{"of":9,"in":0,"out":3.8}]}

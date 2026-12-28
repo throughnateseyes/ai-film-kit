@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Film title storyboard</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>/* paste the stylesheet here, unchanged */
+:root{--h:255;--c:.15} /* this film's hue and accent strength */
+/* page-only rules below, using the tokens */</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <div class="kicker">Storyboard · v1 · Film title</div>
+  <h1>Headline that states the point</h1>
+  <p class="lead">One or two sentences: the logline, or what the reader must decide.</p>
+  <div class="facts" id="facts"></div>
+</div></header>
+<nav class="nav"><a href="#shots">Shots</a><a href="#decisions">Decisions</a><a href="#plan">Plan and cost</a><a href="#prompts">Prompts used</a><a href="#questions">Open questions</a></nav>
+<section class="band" id="shots"><div class="wrap">
+  <div class="head"><h2>Section heading that states the point</h2><div class="row small"><span class="tag ok">approved</span><span class="tag wait">needs your call</span><span class="tag no">redo</span><span class="tag todo">not made yet</span></div></div>
+  <div class="grid" id="shotGrid"></div>
+</div></section>
+<section class="band alt" id="decisions"><div class="wrap">
+  <h2>What we decided, and why</h2>
+  <div class="scroll"><table><thead><tr><th>Date</th><th>Decision</th><th>Why</th><th>By</th></tr></thead><tbody id="decs"></tbody></table></div>
+</div></section>
+<section class="band" id="plan"><div class="wrap">
+  <h2>Plan heading with the total</h2>
+  <p class="lead">Nothing is generated until you say go.</p>
+  <div class="scroll"><table><thead><tr><th>Step</th><th>Model</th><th class="num">Seconds</th><th class="num">Credits</th></tr></thead><tbody id="cost"></tbody><tfoot><tr><td colspan="3">Total</td><td class="num" id="total"></td></tr></tfoot></table></div>
+</div></section>
+<section class="band alt" id="prompts"><div class="wrap">
+  <div class="head"><h2>Every frame and clip, with the exact prompt that made it</h2><button class="btn" type="button" id="copyAll">Copy all prompts</button></div>
+  <div id="gens"></div>
+</div></section>
+<section class="band" id="questions"><div class="wrap">
+  <h2>N questions before the next step</h2>
+  <div class="stack" id="qs"></div>
+  <p class="foot" style="margin-top:var(--s7)">Updated Mon D, YYYY</p>
+</div></section>
+<script>
+{
+const F = { facts: [['0:45','runtime']], shots: [{ id:'1A', len:'3.8s', size:'Wide', st:'ok', img:'img/1A.jpg', act:'One line of action.', snd:'One line of sound.' }], decisions: [['May 1','The choice','The reason','person']], cost: [['Start frames','model, tier','','~60']], total:'~60', qs:['A question answerable in a word?'],
+  gens: [{ id:'1A', kind:'Start frame', model:'Model · tier · aspect', img:'img/1A.jpg', refs:'@look, @sheet', prompt:'The exact prompt text, word for word.' }] };
+const ST = { ok:'approved', wait:'needs your call', no:'redo', todo:'not made yet' };
+const e = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = id => document.getElementById(id);
+$('facts').innerHTML = F.facts.map(([b,s]) => `<div><b>${e(b)}</b><span>${e(s)}</span></div>`).join('');
+$('shotGrid').innerHTML = F.shots.map(s => `<article class="shot"><div class="frame">${s.img?`<img src="${e(s.img)}" alt="Shot ${e(s.id)}" loading="lazy">`:''}<span class="id">${e(s.id)}</span><span class="id">${e(s.len)}</span></div><div class="meta"><span>${e(s.size)}</span><span class="tag ${s.st}">${ST[s.st]}</span></div><p>${e(s.act)}</p><div class="sound">${e(s.snd)}</div></article>`).join('');
+$('decs').innerHTML = F.decisions.map(r => `<tr>${r.map(c=>`<td>${e(c)}</td>`).join('')}</tr>`).join('');
+$('cost').innerHTML = F.cost.map(r => `<tr>${r.map((c,i)=>`<td${i>1?' class="num"':''}>${e(c)}</td>`).join('')}</tr>`).join('');
+$('total').textContent = F.total;
+$('gens').innerHTML = F.gens.map((g,i) => `<article class="gen"><div class="frame">${g.img?`<img src="${e(g.img)}" alt="Shot ${e(g.id)}" loading="lazy">`:''}<span class="id">${e(g.id)}</span></div><div><h3>${e(g.id)} · ${e(g.kind)}</h3><div class="meta"><span>${e(g.model)}</span><span>Refs: ${e(g.refs)}</span>${g.task?`<span>Job ${e(g.task)}</span>`:''}</div><div class="prompt">${e(g.prompt)}<button class="btn" type="button" data-copy="${i}">Copy</button></div></div></article>`).join('');
+const copy = async (b, t) => { const was = b.textContent; try { await navigator.clipboard.writeText(t); b.textContent = 'Copied'; } catch { b.textContent = 'Select and copy'; } setTimeout(() => b.textContent = was, 1500); };
+$('gens').addEventListener('click', ev => { const b = ev.target.closest('[data-copy]'); if (b) copy(b, F.gens[+b.dataset.copy].prompt); });
+$('copyAll').addEventListener('click', ev => copy(ev.target, F.gens.map(g => `${g.id} · ${g.kind} · ${g.model}\nRefs: ${g.refs}\n${g.prompt}`).join('\n\n')));
+$('qs').innerHTML = F.qs.map(q => `<p class="note">${e(q)}</p>`).join('');
+}
+</script>
+</body>
+</html>
