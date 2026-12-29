@@ -2,6 +2,8 @@
 
 Everything needed to write about this project on one page, for people and for AI assistants. Every number comes from the project's own spending records. Use them as written, with the notes beside them.
 
+**"Credits" always means picture and video generation credits** (Runway, fal and so on). The AI agent's own usage, such as Claude tokens, is separate, still counts toward that plan, and isn't in these numbers.
+
 ## In one sentence
 
 AI film kit is a free, open-source skill that makes your AI agent storyboard, time and check a whole film before you pay to generate it.
@@ -49,6 +51,7 @@ A 44-second painted Christmas film. Three kids race a star across a snowy San Fr
 
 ## Please don't say
 
+- **"It saves Claude tokens"** or "it's free to run". The savings are in generation credits. Planning with an agent uses that agent's plan.
 - **"The fewest credits possible."** Nobody has measured that.
 - **"The storyboard cut costs by 80%."** The films are different. Most of the drop came from drafting at 480p and upscaling only the final cut.
 - **"It wastes nothing."** 212 of Snow Day's 647 credits went to a take that isn't in the film.

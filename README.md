@@ -14,6 +14,8 @@ Use it for short films, ads, music videos and anything else made of more than on
 
 ## What it changes
 
+**"Credits" here always means picture and video generation credits**, the kind you buy from Runway, fal and others. Your agent's own usage (Claude or another) is separate, still counts toward that plan, and isn't in any number below.
+
 On my first films, about a third of the credits went to work that never reached a finished cut. The kit is the set of habits and tools that came out of fixing that.
 
 | What used to happen | What the kit does now |
@@ -45,8 +47,6 @@ Snow Day still had waste. It had a storyboard before any credits were spent, but
 | already have a script or storyboard | "Here's my storyboard. Check it for story, timing and shots that video models find hard." |
 | already have clips | [Cut](#using-cut), the local editor, and the list of cheapest fixes. |
 | don't have an idea yet | generating freely. It's a good way to find a look or an accident worth keeping. Set a small budget, then bring what you like back to the board. |
-
-Your agent's own usage still counts toward your plan with that agent. The free steps are free of generation credits.
 
 ## How it works
 
