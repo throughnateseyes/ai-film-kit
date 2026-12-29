@@ -1,10 +1,52 @@
 # AI film kit
 
-**Make AI films with a plan. See the whole film as sketches, agree on every shot, then pay to generate it.**
+**Plan the whole film for free, then pay to generate it.**
 
-One skill for your AI agent, covering a film from first idea to final cut. It works with any image and video provider your agent can reach (fal, Runway, Sunra, Melius or another), and with any agent that can read a folder of instructions, not only Claude. It came out of making real short films, and most of its rules are there because breaking them cost money.
+This is a skill for your AI agent, plus a few small tools that run on your computer. You describe a film. Your agent sketches every shot, times it, keeps the people and places the same from shot to shot, tells you what each generation costs before it runs, and writes down what happened. It doesn't generate pictures or video itself. It directs the provider you already use (Runway, fal, Sunra, Melius or another), and it works with any agent that can read a folder of instructions, not only Claude.
 
-![A storyboard drawn by the kit](docs/img/sketch-board.png)
+Use it for short films, ads, music videos and anything else made of more than one shot.
+
+![Three free sketches above the same three shots in the finished film](docs/snow-day/img/sketch-to-film.jpg)
+
+*From [Snow Day, San Francisco](docs/snow-day/README.md), a 44-second film made with this process. [Watch it](https://claude.ai/artifact/4sSoaNRodC6XQrr1AdHPRp).*
+
+**Jump to:** [What it changes](#what-it-changes) · [Your workflow](#where-it-fits-in-your-workflow) · [How it works](#how-it-works) · [Matching shots](#keeping-separate-shots-consistent) · [Install](#install) · [First session](#your-first-session) · [What's inside](#whats-inside) · [Free tools](#the-free-tools)
+
+## What it changes
+
+On my first films, about a third of the credits went to work that never reached a finished cut. The kit is the set of habits and tools that came out of fixing that.
+
+| What used to happen | What the kit does now |
+|---|---|
+| I rendered a full 8-shot cut, watched it, and replaced it with a different structure (about 777 credits). | You see the story as sketches and as a timed video of the sketches first. Both are free. |
+| A 45-second fight went straight to 1080p, and every note on it meant another full run (about 1,100 credits each). | Drafts run at the cheapest useful quality. Only the finished cut gets final quality. |
+| Frames drifted in style, and one film needed a consistency pass (about 430 credits). | One picture sets the look, every character has a sheet, and each frame is checked before it becomes video. |
+| A bad moment meant making the clip again. | Fixes start with a free trim. One 99-credit bridge clip replaced a rerun of about 1,100. |
+| I searched old job histories for prompts I hadn't saved. | Prompts, costs and decisions are logged as they happen. |
+
+### The numbers
+
+| | First films | Snow Day |
+|---|---|---|
+| Runway credits, every try included | about 10,700 | about 650 |
+| Finished film | about 153 s (three films) | 44 s |
+| **Credits per finished second** | **about 70** | **about 15** |
+
+This isn't a controlled test. The films are different, and the first column includes two that were never finished. Most of the drop came from drafting at 480p and upscaling the final cut, and from needing two full takes and one short clip.
+
+Snow Day still had waste. It had a storyboard before any credits were spent, but no timed animatic, and the story changed after the first take. That take cost 212 credits, about a third of the budget, and none of it is in the film. The full breakdown is in [the walkthrough](docs/snow-day/README.md), and the numbers behind each rule are in [docs/lessons.md](docs/lessons.md).
+
+## Where it fits in your workflow
+
+| If you | Start with |
+|---|---|
+| have a limited number of credits | the whole process. The sketches, maps, animatic, editor and log cost nothing to run. |
+| have plenty of credits | the consistency checks, the review of every clip and the log. They save retakes and time. |
+| already have a script or storyboard | "Here's my storyboard. Check it for story, timing and shots that video models find hard." |
+| already have clips | [Cut](#using-cut), the local editor, and the list of cheapest fixes. |
+| don't have an idea yet | generating freely. It's a good way to find a look or an accident worth keeping. Set a small budget, then bring what you like back to the board. |
+
+Your agent's own usage still counts toward your plan with that agent. The free steps are free of generation credits.
 
 ## How it works
 
@@ -18,13 +60,34 @@ flowchart LR
   I --> J[Final quality, only for the seconds in the cut]
 ```
 
-- **See it first.** Rough panels, top-down maps and a timed video of the board, all drawn on your computer for free.
+- **See it first.** Rough panels, top-down maps and a timed video of the board, all drawn on your computer.
 - **Talk it through.** Your agent asks a few questions at a time, shows you something at each step, and says what a generation is for before making it.
-- **Keep it consistent.** One anchor for the look, one sheet per character, one plate per place, and a check of every frame for continuity, scale and story logic.
 - **Spend on purpose.** Every paid batch is listed with its cost and waits for your yes. Fixes start with the free ones.
 - **Keep the record.** One document holds the storyboard, every decision and why, what you spent, and the exact prompts.
 
-In the first six films, about a third of the money went to work that never reached the cut. The numbers behind each rule are in [docs/lessons.md](docs/lessons.md).
+![A storyboard drawn by the kit](docs/img/sketch-board.png)
+
+## Keeping separate shots consistent
+
+If a scene fits in one long take, the kit prefers that, because the light, clothes and drawing stay the same by themselves. Most films need several clips, and video models remember nothing between them. This is how the kit keeps them matching:
+
+| What can drift | What holds it | How |
+|---|---|---|
+| The look | one approved picture that every new frame is made from | your agent follows the process |
+| Faces, hair, clothes | one sheet per character, passed on every call that shows them | your agent follows the process |
+| Rooms and streets | one approved empty picture per camera position | your agent follows the process |
+| Who stands where, and which way they face | a top-down map per place, and a short spec per shot | the sketch tool draws the map |
+| Real-world size | sizes measured against a known object, such as a door | `scale_check.py` does the sums from points your agent reads off the picture |
+| A moment that runs across two clips | the next clip starts from the last frame of the one before | your agent takes the frame and makes the clips in order |
+| Anything that slipped through | a review of every still and clip, and both sides of every join | your agent looks, then you do |
+
+No script compares faces or places between shots for you. Your agent does it by eye against the list, and you make the final call.
+
+![A cable car shot, a first-person shot of kids sledding into a square, and a close-up of the same kids](docs/snow-day/img/matching-shot.jpg)
+
+*Shot 11 of Snow Day was made on its own after the rest of the film. It was painted from the same kids and the same square, and it ends on the exact first frame of shot 12.*
+
+The full method is in [continuity](skills/ai-film-kit/references/continuity.md) and [proportions](skills/ai-film-kit/references/proportions.md).
 
 ## Install
 
@@ -40,7 +103,22 @@ You need an agent that can use files and a terminal for the tools, and a connect
 
 The tools need [Node.js](https://nodejs.org) 18 or newer. Video needs ffmpeg (`winget install Gyan.FFmpeg`, `brew install ffmpeg` or `sudo apt install ffmpeg`). Sketch images need Chrome, Chromium or Edge.
 
-Then say what you want to make: *"I have an idea for a 30-second film about two friends walking home."* In Claude Code, `/new-film`, `/cut`, `/fix-notes` and `/update-model` are shortcuts.
+## Your first session
+
+Say what you want to make: *"I have an idea for a 30-second film about two friends walking home."* Your agent takes it from there, one step at a time, and tells you where you are.
+
+| Step | What you do | What you get | Credits |
+|---|---|---|---|
+| 1. Idea | answer a few questions | a short brief: story, length, format, sound | none |
+| 2. Storyboard | react to rough sketches | every shot drawn, and a map of each place | none |
+| 3. Animatic | watch it at real length, then say "this is the cut" | a timed video of the sketches | none |
+| 4. Pictures | pick a look, approve the characters, places and start frames | everything the video model will copy | low |
+| 5. Pilot | watch the hardest moment, 5 to 10 seconds | proof that the look and motion hold | low |
+| 6. Drafts | give notes | every take at draft quality | most of the budget |
+| 7. Cut and fixes | trim, reorder, approve | the finished edit | none to some |
+| 8. Finish | press play | the final-quality film and a page on how it was made | some |
+
+Steps 1 to 3 need no provider account, so you can try the kit before connecting anything. In Claude Code, `/new-film` runs those three steps, and `/cut`, `/fix-notes` and `/update-model` are shortcuts for later ones.
 
 ## What's inside
 
@@ -102,9 +180,10 @@ The `cut.json` format is documented in [`skills/ai-film-kit/references/cut-edito
 
 ## Limits
 
+- The kit lowers waste. It can't promise a good take, or the lowest possible cost.
 - The sketches are for staging and timing. Figures are simple mannequins.
 - Cut has one video track and hard cuts only, with no colour grading or keyframed volume. Finish in a full editor when you need those.
-- We have made films on fal and Runway. Other providers are covered by the general rules and have had less testing.
+- The films so far were made on Runway and fal. Other providers are covered by the general rules and have had less testing.
 - Model guides are dated December 2026. Models and prices change monthly, so the skill tells your agent to check live limits first.
 
 ## Contributing
