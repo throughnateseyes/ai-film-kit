@@ -4,7 +4,7 @@ name: Kling 4.5 (Preview)
 maker: Kuaishou (Kling AI)
 type: video
 family: Kling
-where: "Runway: kling-4-5 · fal: kling/v4.5-preview/text-to-video, kling/v4.5-preview/image-to-video, kling/v4.5-preview/draft-to-video"
+where: "Runway: kling-4-5 · fal: kling/v4.5-preview/text-to-video, kling/v4.5-preview/image-to-video, kling/v4.5-preview/draft-to-video · Sunra: kling-v4.5 · Melius: kling-4.5-preview"
 cost_draft: "6.6 cr/s at 480p (Runway) · $0.049/s at 480p (fal)"
 cost_final: "24.6 cr/s at 1080p (Runway) · $0.197/s at 1080p, or $0.197/s to convert a fal draft"
 best_for: One long take (12-45 s) from a start frame or reference sheet with a timed shot list inside the prompt; our default for look-locked scenes.
@@ -69,6 +69,9 @@ Draft at 480p (about 27% of the 1080p price). On fal the 480p response returns `
 ## Cost
 - Runway: 480p 6.6 cr/s, 1080p 24.6 cr/s, minimum 20 cr. A 30 s take: 198 cr draft, 738 cr final.
 - fal: 480p $0.049/s, 1080p $0.197/s, draft-to-video $0.197/s (billed for the draft's duration). A 30 s take: $1.47 draft, $5.91 final.
+- Sunra (2026-12-31): 5 s is 33 cr at 480p, 123 cr at 1080p; finishing a 480p preview costs the full 1080p rate. Its catalog lists up to 9 reference images.
+- Melius (2026-12-31, signed in): 5 s is 290 cr at the 480p draft tier, 1,080 cr at 1080p. The default is 1080p.
+- fal (2026-12-31): a 5 s text-to-video take priced at $0.33 at 480p and $1.23 at 1080p, higher than the per-second rates above. Read it live.
 - Each conversion of the same draft bills again.
 
 ## Known failure modes
@@ -103,4 +106,5 @@ Draft at 480p (about 27% of the 1080p price). On fal the 480p response returns `
 - [each::labs: What 45-second takes change](https://www.eachlabs.ai/blog/kling-4-5-preview-45-second-takes), 2026-12-14, read 2026-12-17.
 
 ## Changelog
+- 2026-12-31: added Sunra and Melius prices, newer fal prices
 - 2026-12-17: created

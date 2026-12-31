@@ -62,6 +62,7 @@ flowchart LR
 
 - **See it first.** Rough panels, top-down maps and a timed video of the board, all drawn on your computer.
 - **Talk it through.** Your agent asks a few questions at a time, shows you something at each step, and says what a generation is for before making it.
+- **Find the cheap way first.** Before you see a price, your agent has to compare the lowest resolutions, other models and every provider you've connected. Scenes start at low resolution, and full quality waits until you like what you see.
 - **Spend on purpose.** Every paid batch is listed with its cost and waits for your yes. Fixes start with the free ones.
 - **Keep the record.** One document holds the storyboard, every decision and why, what you spent, and the exact prompts.
 
@@ -147,6 +148,7 @@ Run from `skills/ai-film-kit/scripts`.
 cd storyboard-sketch && npm install && cd ..
 node storyboard-sketch/sketch.cjs storyboard-sketch/example-spec.json out --thumbs
 node storyboard-sketch/animatic.cjs storyboard-sketch/example-spec.json out
+node film-log/log.cjs check "film-log/example/Walk Home"
 node film-log/log.cjs doc "film-log/example/Walk Home"
 node cut/server.js "path/to/your/film folder"
 ```

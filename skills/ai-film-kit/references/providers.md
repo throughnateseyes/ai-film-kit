@@ -20,6 +20,21 @@ The workflow never depends on one company. It depends on a handful of abilities.
 | Read back what was sent | job details or request history | your own film log is then the only record |
 | Finish | upscaler | render the locked shots at final quality |
 
+## Where the cheap option hides
+
+`SKILL.md` requires a price check before every quote. These are the places it is usually missed:
+
+- **The default setting.** Tools tend to open on 720p or 1080p. The default is a starting point for the search, never the quote.
+- **A draft or preview mode under another name:** a `draft` flag, a "preview" tier, or a 360p or 480p entry that only the signed-in model options or schema show.
+- **A sibling model:** fast, flash, mini, turbo or standard beside the main one, listed separately. It may look different, so not when the person chose the main one for its style.
+- **Another provider.** The same model can cost a different amount. Convert to money; if you can't find what a credit is worth, say so.
+- **Stills.** A test frame rarely needs 2K or a flagship model. Try the cheap one and pay more only for a still that misses.
+- **Charges that add up:** sound, reference images, a minimum charge, several versions per run.
+
+Then look at the road to full quality. Some providers finish the exact draft you approved; others make a new take from the same prompt. If the choice is close, prefer the draft that can be finished or upscaled.
+
+**A real miss.** A 5-second test was quoted at 1,080 credits because the model opened on 1080p. The same model had a 480p draft tier at 290, visible only after signing in. Together with leaving a second clip until the first one worked, that took the test from about 2,800 credits to about 610.
+
 ## Rules that hold everywhere
 
 1. **Discover, don't assume.** Tool names, ids, prices and limits change monthly. Read them live. The same model can take reference images on one provider and none on another.
@@ -34,18 +49,18 @@ The workflow never depends on one company. It depends on a handful of abilities.
 
 ## Notes on providers we have used or read up on
 
-Checked December 2026. Tool names are examples of what to look for, not a dependency.
+Checked December 2026. As an example of why to compare, 5 seconds of Kling 4.5 on December 31, 2026 was 33 credits at 480p and 123 at 1080p on Sunra, 33 at 480p on Runway, $0.33 and $1.23 on fal, and 290 and 1,080 on Melius. The credits are different sizes. Tool names are examples of what to look for, not a dependency.
 
 | Provider | How an agent reaches it | Price first | Read back a job | Watch for |
 |---|---|---|---|---|
 | fal | MCP connector or API, billed in USD | `estimate_cost`, `get_pricing` | request history, about 90 days | running a model charges at once; exact endpoint ids; image, edit and reference modes are often separate endpoints |
 | Runway | MCP connector, billed in credits | `estimate_cost` for images and video | `get_task` | host local files through its upload first; add-on charges for reference images |
 | Sunra | MCP connector, billed in credits | `estimate_cost`; create calls return a plan to confirm | `get_job` | `auto_confirm` spends without a second step; personal and team credits are separate payers; some models need a plan |
-| Melius | canvas you share with the agent; MCP connector, CLI or API; team credits | its docs show no general estimate tool, so read the options in `model_list` and calculate | `run_get` and `canvas_content` with versions | say "exactly one version"; keep one node per shot, named with the shot ID; wire sheets and plates into the shots that use them |
+| Melius | canvas you share with the agent; MCP connector, CLI or API; team credits | sign in and read every resolution and tier in `model_list`; the public price and the signed-out page can leave out the draft tier | `run_get` and `canvas_content` with versions | say "exactly one version"; keep one node per shot, named with the shot ID; wire sheets and plates into the shots that use them |
 | Anything else | its MCP server, CLI, API, or the person pasting prompts into its website | its pricing page | its history page | if the person runs jobs by hand, give one paste-ready prompt plus settings per job and ask for the result file |
 
-We have made films on fal and Runway and planned one on Sunra. The Melius row comes from its public docs and has not been tested on a film yet.
+We have made films on fal and Runway and planned one on Sunra. On Melius we have made test stills and read signed-in prices, but not finished a film.
 
 ## Prices in the film's budget
 
-Write costs in the unit the provider bills (credits or dollars) and never compare credits between providers: convert to money first. Read the real charge from the first job of a batch and correct the rest of the estimate. Reference images and high resolutions often cost more than the headline price.
+Write costs in the unit the provider bills (credits or dollars) and never compare credits between providers: convert to money first, using what the person's own plan pays per credit. Read the real charge from the first job of a batch and correct the rest of the estimate. Reference images and high resolutions often cost more than the headline price.

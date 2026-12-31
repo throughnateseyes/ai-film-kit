@@ -18,7 +18,8 @@ Every line has `n` (1, 2, 3...), `at` (date and time with time zone, read from t
 | `decision` | A choice changes the story, look, cast, model or cut | `what`, `why`, `by` (`person` or `assistant`) |
 | `gen` | Every image, video, voice, music or sound job, the moment it is submitted | see below |
 | `verdict` | A result is approved or rejected | `of` (the gen's `n`), `status` (`approved` / `rejected`), `why`, `by`, `next` (what changes in the retry) |
-| `go` | The person approves a paid batch | `what`, `cost` (the most it may cost), `words`: their yes, quoted |
+| `price` | Before any cost is shown to the person | see "What a `price` line must hold" |
+| `go` | The person approves a paid batch | `what`, `cost` (the most it may cost), `words`: their yes, quoted, `price`: the `n` of the price check behind it (a list if there are several) |
 | `edit` | Work done without a model: trim, speed, crop, grade, captions, compositing | `what`, `tool`, `shot` |
 | `sound` | A song, score, voice line or effect goes in | `what`, `source`, `licence`, `section` (start and end used) |
 | `cut` | Each exported version | `file`, `length`, `used`: the takes in it, in order, as `{"of": 12, "in": 0.4, "out": 2.7}` |
@@ -42,6 +43,20 @@ Every line has `n` (1, 2, 3...), `at` (date and time with time zone, read from t
 - **`test`**: the same short label on every job in one comparison ("look test 1", "model test on 2B").
 
 If a job is resubmitted, it is a new `gen` line, even when only one word changed.
+
+## What a `price` line must hold
+
+```json
+{"n":10,"at":"2026-05-02T19:20:00-07:00","type":"price","what":"2B pilot","stage":"draft","checked":{"tiers":"480p draft, 1080p","models":"Model A, Model B","providers":"Provider X, Provider Y"},"options":[{"tool":"Provider X","model":"Model A","quality":"480p draft","length":"5 s","cost":"33 credits","usd":"$0.33"},{"tool":"Provider Y","model":"Model A","quality":"480p","length":"5 s","cost":"290 credits","usd":"unknown"},{"tool":"Provider X","model":"Model B","quality":"360p","length":"5 s","cost":"10 credits","usd":"$0.10","fits":false,"why":"no end frame"}],"pick":0,"why":"cheapest one that takes both frames","later":"123 credits at 1080p, keeps this take"}
+```
+
+- **`stage`**: `draft` or `final`. A `final` needs `after`, the `n` of the draft the person approved, or `skip`, their own words choosing to go without one.
+- **`checked`**: what you really looked at. Write "only one" when there is only one, and name anything you couldn't open. If the person chose the model or the provider, write that ("Model A, their choice for its style") and compare its tiers.
+- **`options`**: at least two, with live prices. `fits: false` needs a `why`. When options come from different providers each needs `usd`, because credits don't compare. `total` is for more than one try.
+- **`pick`**: the option's place in the list, counting from 0. If something cheaper fits, the pick needs its own `why`.
+- **`later`**: for a draft, what full quality will cost and whether it keeps the take.
+
+`node scripts/film-log/log.cjs quote <film folder>` checks every price line that has no `go` yet and prints the quote. If it refuses, finish the check before showing a price. It can only see what was written down, so it can't tell you about a tier you didn't list.
 
 ## Rules
 

@@ -3,6 +3,7 @@
 // or make a shareable "How it was made" page.
 // Usage: node log.cjs check <film folder>
 //        node log.cjs doc   <film folder> [out.md]    storyboard + decisions + spend + prompts (private)
+//        node log.cjs quote <film folder>             the price check behind the next quote; fails if it is incomplete
 //        node log.cjs spend <film folder>
 //        node log.cjs page  <film folder> [out.html]  the public version, no costs or task IDs
 // Reads film-log.jsonl (one JSON object per line, see references/film-log.md). No dependencies.
@@ -11,8 +12,8 @@ const fs = require('fs');
 const path = require('path');
 
 const [cmd, folder, outArg] = process.argv.slice(2);
-if (!['check', 'page', 'doc', 'spend'].includes(cmd) || !folder) {
-  console.error('Usage: node log.cjs check|doc|spend|page <film folder> [out file]');
+if (!['check', 'page', 'doc', 'spend', 'quote'].includes(cmd) || !folder) {
+  console.error('Usage: node log.cjs check|quote|doc|spend|page <film folder> [out file]');
   process.exit(2);
 }
 const file = path.join(folder, 'film-log.jsonl');
@@ -30,6 +31,56 @@ const MOVING = new Set(['clip', 'voice', 'music', 'effect']);
 const label = e => `#${e.n} ${[e.shot, e.name].filter(Boolean).join(' ') || e.type}`;
 const verdictOf = n => of('verdict').filter(v => v.of === n).pop();
 
+// What is wrong with one price check. Empty means it is ready to show the person.
+function priceGaps(e) {
+  const gaps = [], miss = (o, fields, who) => fields.forEach(f => { if (isBlank(o[f])) gaps.push(`${who}: no ${f}`); });
+  const me = `#${e.n} price check${e.what ? ` (${e.what})` : ''}`, options = Array.isArray(e.options) ? e.options : [];
+  miss(e, ['what', 'why'], me);
+  ['tiers', 'models', 'providers'].forEach(f => { if (isBlank((e.checked || {})[f])) gaps.push(`${me}: checked.${f} is empty; list what you looked at, or "only one"`); });
+  if (options.length < 2) gaps.push(`${me}: needs at least two priced options`);
+  options.forEach((o, i) => {
+    miss(o, ['tool', 'model', 'quality', 'cost'], `${me}, option ${i}`);
+    if (o.fits === false) miss(o, ['why'], `${me}, option ${i}, ruled out`);
+  });
+  const pick = options[e.pick];
+  if (!pick) gaps.push(`${me}: pick must be the number of an option, counting from 0`);
+  else {
+    // A credit is worth something different on each provider, so only money compares across them.
+    const fits = options.filter(o => o.fits !== false), dollars = o => { const c = money(o.usd); return c && c.n; };
+    if (pick.fits === false) gaps.push(`${me}: the pick is marked as not fitting`);
+    if (new Set(fits.map(o => o.tool)).size > 1) fits.forEach(o => { if (isBlank(o.usd)) gaps.push(`${me}: ${o.tool} ${o.model} has no usd; credits don't compare between providers (write "unknown" if you can't find it)`); });
+    const cheaper = fits.filter(o => {
+      if (o === pick) return false;
+      if (dollars(o) != null && dollars(pick) != null) return dollars(o) < dollars(pick);
+      const a = money(o.cost), b = money(pick.cost);
+      return o.tool === pick.tool && a && b && a.unit === b.unit && a.n < b.n;
+    });
+    if (cheaper.length && isBlank(pick.why)) gaps.push(`${me}: ${cheaper[0].tool} ${cheaper[0].model} ${cheaper[0].quality} is cheaper; say on the pick why not (why)`);
+  }
+  if (e.stage === 'draft') { if (isBlank(e.later)) gaps.push(`${me}: no later; what will full quality cost, and does it keep this take?`); }
+  else if (e.stage === 'final') {
+    const v = verdictOf(e.after);
+    if (isBlank(e.skip) && !(v && v.status === 'approved' && v.by === 'person')) gaps.push(`${me}: full quality needs a draft the person approved (after), or their words choosing to skip it (skip)`);
+  } else gaps.push(`${me}: stage must be draft or final`);
+  return gaps;
+}
+
+function quote() {
+  const refs = new Set(of('go').flatMap(e => [].concat(e.price ?? [])));
+  const open = of('price').filter(e => !refs.has(e.n));
+  if (!open.length) { console.error('No open price check. Log a price line before quoting anything (references/providers.md).'); process.exit(1); }
+  const gaps = open.flatMap(priceGaps);
+  if (gaps.length) { console.error('Not ready to quote:\n' + gaps.map(g => '  ' + g).join('\n')); process.exit(1); }
+  open.forEach(e => {
+    console.log(`${e.what} (${e.stage})`);
+    e.options.forEach((o, i) => console.log(`  ${i === e.pick ? '>' : ' '} ${[o.tool, o.model, o.quality, o.length].filter(Boolean).join(' · ')}: ${o.cost}${o.usd ? ` (${o.usd})` : ''}${o.fits === false ? ' - does not fit' : ''}${o.why ? `: ${o.why}` : ''}`));
+    console.log(`  Why: ${e.why}`);
+    if (e.later) console.log(`  Later: ${e.later}`);
+    console.log('');
+  });
+  console.log(`Total to approve: ${show(add(open.map(e => e.options[e.pick].total || e.options[e.pick].cost)))}`);
+}
+
 function check() {
   const gaps = [], unknown = [];
   const need = (e, fields) => fields.forEach(f => {
@@ -46,7 +97,13 @@ function check() {
   if (!of('idea').length) gaps.push('No idea line: where did the film come from, in the person\'s words?');
   of('idea').forEach(e => need(e, ['words']));
   of('decision').forEach(e => need(e, ['what', 'why']));
-  of('go').forEach(e => need(e, ['what', 'cost', 'words']));
+  of('price').forEach(e => gaps.push(...priceGaps(e)));
+  of('go').forEach(e => {
+    need(e, ['what', 'cost', 'words']);
+    const refs = [].concat(e.price ?? []);
+    if (!refs.length) gaps.push(`${label(e)}: no price check behind it (price)`);
+    refs.forEach(n => { if (!of('price').some(p => p.n === n && p.n < e.n)) gaps.push(`${label(e)}: price points to #${n}, which is not an earlier price check`); });
+  });
   of('gen').forEach(e => {
     need(e, ['name', 'role', 'tool', 'model', 'prompt', 'task', 'file', 'cost']);
     if (!['voice', 'music', 'effect'].includes(e.role)) need(e, ['quality']);
@@ -192,6 +249,7 @@ function doc() {
 ## Storyboard\n\n${table(['Shot', 'What happens', 'Length', 'Sound', 'Status', 'File'], shots)}
 ## Decisions\n\n${table(['Date', 'Decision', 'Why', 'By'], of('decision').map(e => [day(e.at), e.what, e.why, e.by]))}
 ## Spend\n\n${table(['', 'Total'], spendRows())}
+### Price checks\n\n${table(['Date', 'For', 'Stage', 'Picked', 'Cost', 'Also priced', 'Why'], of('price').map(e => { const o = e.options || [], p = o[e.pick] || {}, name = x => [x.tool, x.model, x.quality].filter(Boolean).join(' '); return [day(e.at), e.what, e.stage, name(p), p.total || p.cost, o.filter(x => x !== p).map(x => `${name(x)}: ${x.cost}`).join('; '), e.why]; }))}
 ### Approvals\n\n${table(['Date', 'What', 'Up to', 'Their words'], of('go').map(e => [day(e.at), e.what, e.cost, e.words]))}
 ## Sound and edits\n\n${table(['Date', 'What', 'Source or tool'], log.filter(e => e.type === 'sound' || e.type === 'edit').map(e => [day(e.at), [e.shot, e.what].filter(Boolean).join(': '), e.source || e.tool]))}
 ## Every generation, with its exact prompt\n\n${gens.join('\n') || '_Nothing generated yet._\n'}`;
@@ -201,4 +259,4 @@ function doc() {
   console.log(`Wrote ${out}.`);
 }
 
-({ check, page, doc, spend: () => spendRows().forEach(r => console.log(`${r[0]}: ${r[1]}`)) })[cmd]();
+({ check, page, doc, quote, spend: () => spendRows().forEach(r => console.log(`${r[0]}: ${r[1]}`)) })[cmd]();

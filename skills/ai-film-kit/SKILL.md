@@ -4,7 +4,7 @@ description: "Make an AI film from idea to final cut with any video provider: fr
 license: MIT
 compatibility: Works with any provider that can make images and video. The bundled tools need Node 18+; ffmpeg for video; Chrome or Chromium for sketch PNGs; Python 3 for two small checks.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # AI film kit
@@ -21,8 +21,8 @@ This works with whatever image and video tools are connected. Never assume a pro
 2. **Stills before video.** No clip runs until its start frame (and end frame, if used) is approved.
 3. **One anchor for the look, one sheet per character, one plate per place.** Pass them on every call that shows them.
 4. **Check before showing.** You review every still and clip for continuity, scale, story logic and sound before the person sees it.
-5. **Show the cost and wait.** Nothing paid is submitted until the person says go. That go covers what was listed and nothing more.
-6. **Draft low, finish once.** Draft at the cheapest useful quality; pay for final quality only on seconds in the locked cut.
+5. **Price check before every quote.** Never quote a model's default setting. Price its lowest tiers, other models and every connected provider first (see "Price check"), then show the cost and wait. A go covers what was listed and nothing more.
+6. **Lowest resolution first, always.** Every scene is made at the lowest resolution that can answer the question. Full resolution comes only after the person has seen the low one and likes it, and only for seconds in the locked cut.
 7. **Log it as it happens.** Every decision and its reason, exact prompts, settings, costs and rejects, from the first idea.
 8. **Say what you really think.** If the story is confusing, the look is generic or a shot will probably fail, say so before money is spent, with a better option.
 
@@ -53,13 +53,13 @@ Paid work always waits for a clear yes to a stated cost. Praise, silence or "loo
 | 3. Look | 2-4 text-only tests | cheap | person picks one; it becomes `@look` | `references/continuity.md` |
 | 4. Sheets and plates | characters, empty places, hero props | cheap | every item approved | `references/continuity.md`, `references/proportions.md` |
 | 5. Start frames | start frame per shot, end frame where needed; or one reference sheet for a long take | cheap | spec, scale and geometry checks, then the person | `references/continuity.md`, `references/proportions.md` |
-| 6. Pilot | 5-10 s of the hardest or most emotional moment, draft quality | low | the look, cast and motion hold | `references/prompting.md` |
-| 7. Drafts | every take, draft quality | paid | your review, then the person's | `references/prompting.md`, `references/sound.md` |
+| 6. Pilot | 5-10 s of the hardest or most emotional moment, lowest resolution | low | the look, cast and motion hold | `references/prompting.md` |
+| 7. Drafts | every take, lowest resolution | paid | your review, then the person likes it | `references/prompting.md`, `references/sound.md` |
 | 8. Rough cut | clips assembled on the beat | free | person approves the cut | `references/cut-editor.md` |
 | 9. Fixes | cheapest fix per note | varies | notes cleared | fix ladder below |
 | 10. Finish | upscale or final render of the locked cut, versions, "How it was made" | paid | log closed, files open | `references/finish.md`, `references/film-log.md` |
 
-Read a reference when you reach its stage, not all at once. `references/providers.md` covers connecting to any provider; read it before the first paid step. `references/model-guides/` has a table of which model suits which job and one guide per model. `references/pages.md` covers storyboard and review pages. If only this file is installed, the references and tools are at https://github.com/throughnateseyes/ai-film-kit; the rules here are enough to work without them.
+Read a reference when you reach its stage, not all at once. `references/providers.md` covers connecting to any provider and where cheap tiers hide; read it before the first paid step. `references/model-guides/` has a table of which model suits which job and one guide per model. `references/pages.md` covers storyboard and review pages. If only this file is installed, the references and tools are at https://github.com/throughnateseyes/ai-film-kit; the rules here are enough to work without them.
 
 Do not skip a gate because the person seems in a hurry. Move faster inside the stage instead. If they tell you to skip one, do it and name the risk in one line.
 
@@ -81,9 +81,25 @@ Do not skip a gate because the person seems in a hurry. Move faster inside the s
 
 **Pilot.** Test one thing, on the moment the film depends on. A pretty opening shot proves little about the scene that has to make people feel something.
 
+## Price check: required before any quote
+
+Do this before the person sees a price, for every paid step, on every provider. A quote without it is not ready to show.
+
+1. **Say what this job has to answer** ("does the fold read?"). Cut everything that doesn't: fewer seconds, one version, and leave whatever depends on the answer until it's in.
+2. **List every way to run the model:** each resolution, draft or preview mode, fast, mini or flash version, and sound on or off where it changes the price. Read them from the live, signed-in model options or schema. Public price pages and default settings often leave out the draft tier.
+3. **Price at least one other model** that can do the job, and the same model **on every other connected provider**. Credits aren't worth the same everywhere, so compare in money.
+   **If the person has chosen a model for its look, keep it.** Skip the other models and find that model's cheapest draft setting, on any provider that has it. The same goes for a provider they chose. Mention a cheaper alternative once at most; never switch.
+4. **Pick the cheapest one that can answer the question, at its lowest resolution.** If you pick something dearer, say what the cheaper one can't do. "Better quality" is not a reason for a draft.
+5. **Price full quality too, as a later step.** Say whether it keeps the approved take (a draft conversion or an upscale) or makes a new one that will differ.
+6. **Log it** as a `price` line and run `log.cjs quote`. It refuses if a part is missing. Without a terminal, answer the five points above in writing before the quote.
+
+Show the pick, the next cheapest and what full quality will cost later. If you couldn't check a provider or a tier, name it.
+
+**Full quality has its own gate:** the person has watched the low version and said they like it. A quote for full quality with no approved draft behind it needs the person's own words choosing to skip the draft.
+
 ## Before every paid batch
 
-Show one line per item and a total: what, model, quality, seconds, cost, and what will be left. Add how long it will take if you know. Flag any shot you doubt, with its fallback. Then wait, and log the yes with its limit (a `go` line). Read the real charge from the first job, log it, and correct the rest. Tell the person the running total after every batch. When fixes on a film pass the cost of its first full pass, say so before the next batch. Keep a reserve for last notes.
+Show one line per item and a total: what, model, quality, seconds, cost, and what will be left. Add how long it will take if you know. Flag any shot you doubt, with its fallback. Then wait, and log the yes with its limit (a `go` line). Read the real charge from the first job, log it, and correct the rest. Point the `go` line at its price check. Tell the person the running total after every batch. When fixes on a film pass the cost of its first full pass, say so before the next batch. Keep a reserve for last notes.
 
 ## Review gate
 
@@ -123,7 +139,7 @@ Run from the skill folder. All are free and local.
 | `node scripts/storyboard-sketch/sketch.cjs spec.json out/` | sketch panels, top-down maps and a board page (run `npm install` in its folder once) |
 | `node scripts/storyboard-sketch/animatic.cjs spec.json out/` | the panels as a timed video, with an optional song and a density check |
 | `node scripts/cut/server.js "<film folder>"` | Cut, a small video editor in the browser, driven by `cut.json` |
-| `node scripts/film-log/log.cjs check "<film folder>"` | find gaps in the log. `doc` writes the film document, `spend` adds up costs, `page` makes a public "How it was made" with no costs |
+| `node scripts/film-log/log.cjs check "<film folder>"` | find gaps in the log. `quote` checks the price check and prints the quote, `doc` writes the film document, `spend` adds up costs, `page` makes a public "How it was made" with no costs |
 | `python3 scripts/scale_check.py frame.json` | measure object sizes in a still |
 | `python3 scripts/film_hue.py frames/*.jpg` | find a film's page colour (needs Pillow) |
 

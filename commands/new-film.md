@@ -10,4 +10,4 @@ Start a new film from "$ARGUMENTS" with the `ai-film-kit` skill. Do only the fre
 3. Write the shot list as `board/spec.json` and draw it, with one top-down map per place.
 4. Make the animatic and run the density check. Say plainly what isn't working yet.
 5. Write the film document (`log.cjs doc`) and share the board.
-6. End with a costed plan for the paid stages at today's prices on the person's provider, and ask "Is this the cut?" Generate nothing paid.
+6. Run the skill's price check on each paid stage: lowest resolution and tiers, other models, every connected provider. End with a costed plan, drafts first and full quality as a separate later line, and ask "Is this the cut?" Generate nothing paid.
