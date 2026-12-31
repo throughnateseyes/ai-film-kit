@@ -14,6 +14,8 @@ Everything here is free and runs offline. No AI model draws the panels, so redra
 
 Later, set `photo` on a shot to its approved start frame, so the board shows what will really be animated. Keep the sketch files.
 
+If the film will be several clips, draw how each scene ends as well as how it starts, unless the two are the same picture. Where action continues, the end panel of one scene is the start panel of the next. These become the start and end stills later.
+
 ## Run
 
 From the skill folder:

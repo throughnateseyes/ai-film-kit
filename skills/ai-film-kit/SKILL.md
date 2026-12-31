@@ -4,7 +4,7 @@ description: "Make an AI film from idea to final cut with any video provider: fr
 license: MIT
 compatibility: Works with any provider that can make images and video. The bundled tools need Node 18+; ffmpeg for video; Chrome or Chromium for sketch PNGs; Python 3 for two small checks.
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
 ---
 
 # AI film kit
@@ -18,7 +18,7 @@ This works with whatever image and video tools are connected. Never assume a pro
 ## The rules that matter most
 
 1. **Storyboard for free before generating anything.** Sketch every shot, time it, and hear "this is the cut" from the person.
-2. **Stills before video.** No clip runs until its start frame (and end frame, if used) is approved.
+2. **Stills before video.** In a film made of several clips, every scene gets a start still and an end still, and no clip runs until both are approved. The end of one scene is the reference for the start of the next. A film made as one continuous take needs only its start.
 3. **One anchor for the look, one sheet per character, one plate per place.** Pass them on every call that shows them.
 4. **Check before showing.** You review every still and clip for continuity, scale, story logic and sound before the person sees it.
 5. **Price check before every quote.** Never quote a model's default setting. Price its lowest tiers, other models and every connected provider first (see "Price check"), then show the cost and wait. A go covers what was listed and nothing more.
@@ -52,7 +52,7 @@ Paid work always waits for a clear yes to a stated cost. Praise, silence or "loo
 | 2. Animatic | panels timed to the song or a clock | free | density check, then "this is the cut" | `references/storyboard.md` |
 | 3. Look | 2-4 text-only tests | cheap | person picks one; it becomes `@look` | `references/continuity.md` |
 | 4. Sheets and plates | characters, empty places, hero props | cheap | every item approved | `references/continuity.md`, `references/proportions.md` |
-| 5. Start frames | start frame per shot, end frame where needed; or one reference sheet for a long take | cheap | spec, scale and geometry checks, then the person | `references/continuity.md`, `references/proportions.md` |
+| 5. Start and end frames | several clips: a start and an end still per scene, planned as a chain. One continuous take: its first picture or reference sheet | cheap | spec, scale and geometry checks, then the person | `references/continuity.md`, `references/proportions.md` |
 | 6. Pilot | 5-10 s of the hardest or most emotional moment, lowest resolution | low | the look, cast and motion hold | `references/prompting.md` |
 | 7. Drafts | every take, lowest resolution | paid | your review, then the person likes it | `references/prompting.md`, `references/sound.md` |
 | 8. Rough cut | clips assembled on the beat | free | person approves the cut | `references/cut-editor.md` |
@@ -71,10 +71,15 @@ Do not skip a gate because the person seems in a hurry. Move faster inside the s
 
 **Look.** Start from the person's taste. Tests are text only, because a model copies any old frame you pass it. If a reference is someone else's work, describe its qualities in words; don't feed it in, and don't name a studio, film or living artist in prompts. Original characters only.
 
-**One take or several clips?**
+**Start and end on every scene, when the film is more than one clip.** A scene here is one generated clip. Make its end still before its first draft, so nobody pays for a clip to find out how it should end.
+- **Action continues into the next scene:** plan one still as both the end of this one and the start of the next. It is made once. When this clip is approved, start the next from the clip's **real last frame**, because models land slightly off the planned still.
+- **Cut to another place, time or angle:** the next scene gets its own start still, made with this scene's end still as a reference so people, clothes and light carry over.
+- If the model or draft setting takes no end frame, or the camera must keep moving through the end, still make the end still, describe it in the last beat and judge the draft against it.
+
+**One take or several clips?** A film that is one continuous take skips the start-and-end rule: it needs its start frame or reference sheet, and an end still only if the person wants to fix how it ends. As soon as there is a second clip, the rule applies to all of them.
 - If the film or scene fits in one take the model can hold, prefer one long take with a timed shot list. Light, costume and drawing stay the same and there are no joins to hide.
-- If it doesn't fit, split at a hard cut. When the next take continues the same moment, make them **in sequence**: the new take starts from the previous take's last frame.
-- Takes that share no moment (different time or place) can run **in parallel** once all their frames are approved.
+- If it doesn't fit, split at a hard cut. When the next take continues the same moment, make them **in sequence**: the new take starts from the previous take's real last frame.
+- Takes that share no moment (different time or place) can run **in parallel** once all their start and end stills are approved.
 - Short 2-4 s clips suit montages, inserts, and models that insist on cutting. A string of them kills the flow of an action scene.
 
 **Model.** When the film needs something new from video, run the same frame and prompt through 2-3 models once, at draft quality, 5 s each. Pick one and stay on it. If a model breaks a hard rule in its first test (cuts after "no cuts"), don't keep paying to argue with it.

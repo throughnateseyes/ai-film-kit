@@ -23,7 +23,12 @@ Fit the prompt to the model: some take tens of thousands of characters, some 2,0
 
 ## Start and end frames
 
-- An end frame makes the camera settle. Use one when a move must land somewhere, or to join the next shot. Leave it out when a move must keep going.
+These first four are for films made of several clips. One continuous take needs only its start; an end still is optional.
+
+- **Every scene has both, approved before its first draft.** With only a start frame, the model invents the ending, and the person finds out what they wanted after paying for a clip. In one fight test the 290-credit draft had great motion, but the ending the person liked best was a 12-credit still made afterwards.
+- **Chain them.** Where action continues, one still ends a scene and starts the next, so ten joined scenes need eleven stills, not twenty. Once a clip is approved, take its real last frame for the next start. A frame from a 480p draft is soft: upscale it, don't repaint it. Compare it with the planned still first: if they differ enough to break the next scene, fix that before drafting on.
+- **Draft and final must match at the join.** If full quality is an upscale or a conversion of the approved draft, the chain holds. If it is a new take, make the finals in order too, each from the last frame of the final before it.
+- **Sending the end frame is a choice; making it isn't.** An end frame makes the camera settle. Send it when a move must land somewhere or join the next shot. When a move must keep going, or the setting takes no end frame, put the ending in the last beat of the prompt instead.
 - The two frames must agree on skin tone, sleeves, light and lens, or the clip morphs between them.
 - Ask only for moves inside the space the start frame shows. A bigger move makes the model invent the room. Make the new angle as a still and cut to it.
 - "Keep this framing, no zoom" stops push-ins that turn faces glossy.
@@ -60,7 +65,7 @@ Two clips. First the pencil sketch gains colour; then the coloured drawing becom
 
 ## Joining takes
 
-- Continue a moment from the previous take's exact last frame.
+- Continue a moment from the previous take's exact last frame, not from the still that was planned for it.
 - A bridge clip uses the exact frames either side of the bad beat as its start and end frame.
 - Snow, dust or a flash already in the film can hide a join, but a plain hard cut on action usually reads better.
 - After any splice, work out every later offset again and check both sides of each join.

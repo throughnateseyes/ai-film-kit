@@ -54,7 +54,7 @@ Snow Day still had waste. It had a storyboard before any credits were spent, but
 flowchart LR
   A[Talk through the idea] --> B[Sketch board and maps] --> C[Timed animatic]
   C -->|"this is the cut"| D[Look, characters, places]
-  D --> E[Start frames] -->|continuity and scale checks| F[Pilot]
+  D --> E[Start and end frames] -->|continuity and scale checks| F[Pilot]
   F --> G[Draft clips] --> H[Rough cut]
   H -->|your notes| I[Cheapest fix first]
   I --> J[Final quality, only for the seconds in the cut]
@@ -79,6 +79,7 @@ If a scene fits in one long take, the kit prefers that, because the light, cloth
 | Rooms and streets | one approved empty picture per camera position | your agent follows the process |
 | Who stands where, and which way they face | a top-down map per place, and a short spec per shot | the sketch tool draws the map |
 | Real-world size | sizes measured against a known object, such as a door | `scale_check.py` does the sums from points your agent reads off the picture |
+| How a scene ends | in films of several clips, an approved end picture for every scene, made before its first draft | your agent makes it, you approve it |
 | A moment that runs across two clips | the next clip starts from the last frame of the one before | your agent takes the frame and makes the clips in order |
 | Anything that slipped through | a review of every still and clip, and both sides of every join | your agent looks, then you do |
 
@@ -113,7 +114,7 @@ Say what you want to make: *"I have an idea for a 30-second film about two frien
 | 1. Idea | answer a few questions | a short brief: story, length, format, sound | none |
 | 2. Storyboard | react to rough sketches | every shot drawn, and a map of each place | none |
 | 3. Animatic | watch it at real length, then say "this is the cut" | a timed video of the sketches | none |
-| 4. Pictures | pick a look, approve the characters, places and start frames | everything the video model will copy | low |
+| 4. Pictures | pick a look, approve the characters, places, and how each scene starts and ends | everything the video model will copy | low |
 | 5. Pilot | watch the hardest moment, 5 to 10 seconds | proof that the look and motion hold | low |
 | 6. Drafts | give notes | every take at draft quality | most of the budget |
 | 7. Cut and fixes | trim, reorder, approve | the finished edit | none to some |
